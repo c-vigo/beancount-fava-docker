@@ -24,6 +24,11 @@ dev = [
     "pre-commit==3.6.0",
     "yamllint==1.35.1",
 ]
+test = [
+    "pytest-testinfra==10.2.2",
+    "pytest==8.0.0",
+    "requests==2.31.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["."]
@@ -71,9 +76,6 @@ python_functions = ["test_*"]
 addopts = [
     "--strict-markers",
     "--strict-config",
-    "--cov=.",
-    "--cov-report=term-missing",
-    "--cov-report=html",
 ]
 
 [tool.yamllint]

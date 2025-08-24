@@ -12,7 +12,8 @@ help:
 	@echo "  push       - Push latest and versioned tags to GHCR"
 	@echo "  login      - Login to GitHub Container Registry"
 	@echo "  clean      - Remove local images"
-	@echo "  all        - Build and push (requires login)"
+	@echo "  test       - Run Testinfra image tests (industry standard)"
+	@echo "  all        - Test, build and push (requires login)"
 
 # Build the image
 .PHONY: build
@@ -41,9 +42,9 @@ push:
 	podman push $(VERSION_TAG)
 	@echo "Pushed $(LATEST_TAG) and $(VERSION_TAG)"
 
-# Build and push (requires login)
+# Test, build and push (requires login)
 .PHONY: all
-all: build push
+all: test build push
 
 # Clean local images
 .PHONY: clean
@@ -58,3 +59,9 @@ info:
 	@echo "Image: $(LATEST_TAG)"
 	@echo "Version: $(VERSION_TAG)"
 	@echo "Containerfile: Containerfile"
+
+# Test the image (Testinfra tests - industry standard)
+.PHONY: test
+test:
+	@echo "Running Testinfra image tests..."
+	./tests/run_tests.sh

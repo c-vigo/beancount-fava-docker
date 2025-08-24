@@ -1,4 +1,4 @@
-# Beancount Fava DeImage
+# Beancount Fava Development Container
 
 A Docker image containing [Beancount](https://beancount.github.io/) and [Fava](https://beancount.github.io/fava/) with development tools for building and testing beancount-fava applications.
 
@@ -82,13 +82,16 @@ make help
 # Build the image locally
 make build
 
+# Test the image
+make test
+
 # Login to GHCR (requires GITHUB_TOKEN)
 make login
 
 # Push to GHCR
 make push
 
-# Build and push in one command
+# Test, build and push in one command
 make all
 
 # Clean up local images
@@ -135,8 +138,11 @@ source venv/bin/activate
 python3 -m venv venv
 source venv/bin/activate
 
-# Install dependencies
+# Install development dependencies
 pip install -e ".[dev]"
+
+# Install test dependencies
+pip install -e ".[test]"
 
 # Install hadolint (system dependency)
 curl -L https://github.com/hadolint/hadolint/releases/latest/download/hadolint-Linux-x86_64 -o /usr/local/bin/hadolint
@@ -160,6 +166,26 @@ pre-commit install
 # Run against all files
 pre-commit run --all-files
 ```
+
+### Testing
+
+The project includes comprehensive Testinfra tests for the Docker image:
+
+```bash
+# Run all tests
+make test
+
+# Install test dependencies
+pip install -e ".[test]"
+```
+
+**Test Coverage:**
+- ✅ **Package Installation** - Python packages, system tools, development tools
+- ✅ **Command Availability** - Fava, development tools, Python version
+- ✅ **File System** - Workspace directory, permissions, configuration files
+- ✅ **Web Interface** - Fava functionality, file parsing, error handling
+- ✅ **Environment** - Environment variables, aliases, port exposure
+- ✅ **Containerfile Linting** - Hadolint compliance
 
 ### Linting
 
